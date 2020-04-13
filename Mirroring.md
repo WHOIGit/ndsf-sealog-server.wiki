@@ -1,0 +1,20 @@
+The repository mirrors upstream changes from [OceanDataTools/sealog-server][sealog-server], the official Sealog repository. All upstream branches and tags are given the `upstream/` prefix.
+
+[sealog-server]: https://github.com/OceanDataTools/sealog-server
+
+Upstream maintainers can add this repository as a remote to pull changes:
+
+    $ git remote add ndsf https://github.com/WHOIGit/ndsf-sealog-server.git
+    $ git fetch ndsf
+    $ git branch -a --list 'ndsf/*'  
+      remotes/ndsf/master
+      remotes/ndsf/upstream/master
+      remotes/ndsf/upstream/node-v12
+
+
+## Cherry-picking commits
+
+The simplest way of copying a specific commit to another branch, whether from upstream to this fork or from this fork to upstream, is to simply cherry-pick it:
+
+    $ git checkout <branch to add commit>
+    $ git cherry-pick d7d25f7
