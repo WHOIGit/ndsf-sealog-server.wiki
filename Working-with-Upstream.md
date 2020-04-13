@@ -18,7 +18,7 @@ Note that the `ndsf/upstream/...` branches can safely be ignored.
 
 It is the goal of the NDSF maintainers to minimize the need to make changes that cause significant divergence from the upstream project.
 
-We expect to merge most upstream changes when we can, but even a small divergence in our fork will require conflict resolution and manual testing, which draws engineering resources away from other tasks. Therefore, our [Roadmap][] prioritizes work that expands automated testing and adds extension points for NDSF customizations.
+We expect to merge most upstream changes when we can, but even a small divergence in our fork will require conflict resolution and manual testing, which draws engineering resources away from other tasks. Therefore, our [Roadmap](Roadmap) prioritizes work that expands automated testing and adds extension points for NDSF customizations.
 
 Maintainers of other Sealog forks are encouraged to watch this repository and pull in changes that benefit their users. Some instructions are included below.
 
