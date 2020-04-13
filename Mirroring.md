@@ -14,9 +14,23 @@ Upstream maintainers can add this repository as a remote to pull changes:
 Note that the `ndsf/upstream/...` branches can safely be ignored.
 
 
-## Cherry-picking commits
+## Minimizing Conflicts and Divergence
+
+It is the goal of the NDSF maintainers to minimize the need to make changes that cause significant divergence from the upstream project.
+
+We expect to merge most upstream changes when we can, but even a small divergence in our fork will require conflict resolution and manual testing, which draws engineering resources away from other tasks. 
+
+
+## Workflow
+
+### Cherry-picking commits
 
 The simplest way of copying a specific commit to another branch, whether from upstream to this fork or from this fork to upstream, is to simply cherry-pick it:
 
     $ git checkout <branch to add commit>
     $ git cherry-pick d7d25f7
+
+
+### Rebasing
+
+Our primary method of 
