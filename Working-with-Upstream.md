@@ -11,8 +11,6 @@ Upstream maintainers can add this repository as a remote to pull changes:
       remotes/ndsf/upstream/master
       remotes/ndsf/upstream/node-v12
 
-Note that the `ndsf/upstream/...` branches can safely be ignored.
-
 
 ## Minimizing Conflicts and Divergence
 
