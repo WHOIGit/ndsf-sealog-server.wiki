@@ -50,6 +50,8 @@ To see the commits that have happened upstream:
 
         Added missing DB index declarations
 
+Note that these are listed in *reverse order* and should be cherry-picked from bottom up.
+
 
 ### Master branch
 
