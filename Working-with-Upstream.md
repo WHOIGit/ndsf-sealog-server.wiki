@@ -33,6 +33,24 @@ The simplest way of copying a specific commit to another branch, whether from up
     $ git cherry-pick d7d25f7
 
 
+### Commits between branches
+
+To see the commits that have happened upstream:
+
+    $ git log origin/master..origin/upstream/master
+    commit 5c7372fdf0dff97f3579c70b7da6d35db66a8c26 (tag: upstream/1.0.14-rc, origin/upstream/master)
+    Author: Webb Pinner <webbpinner@gmail.com>
+    Date:   Mon Apr 20 12:36:13 2020 -0400
+
+        Incremented version #
+
+    commit c32a62e4ca71b830da7a54f9f8fbfa0edec688cb
+    Author: Webb Pinner <webbpinner@gmail.com>
+    Date:   Mon Apr 20 12:35:11 2020 -0400
+
+        Added missing DB index declarations
+
+
 ### Master branch
 
 TBD.
