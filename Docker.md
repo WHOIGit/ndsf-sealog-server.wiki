@@ -35,3 +35,12 @@ Simply run:
     docker-compose down
 
 Note that when built locally, the Sealog Server images are named `oceandatatools/sealog-server` and not `whoi/ndsf-sealog-server`.
+
+
+## Overriding Docker Compose settings
+
+The `docker-compose` command automatically reads its configuration from `docker-compose.yml`. This configuration can be extended, [see the documentation](https://docs.docker.com/compose/extends/#multiple-compose-files).
+
+    docker compose -f docker-compose.yml -f docker-compose.override.yml <command>
+
+This is preferred to making changes to the `docker-compose.yml` file that would not be appropriate to be merged upstream.
