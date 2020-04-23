@@ -24,6 +24,7 @@ Modify the file so that the `sealog-server` service uses the `whoi/ndsf-sealog-s
 
 <details>
   <summary>Example docker-compose.override.yml</summary>
+
 ```yaml
 version: '3.6'
 
@@ -31,6 +32,7 @@ services:
   sealog-server:
     image: whoi/ndsf-sealog-server  
 ```
+
 </details>
 
 
