@@ -41,6 +41,14 @@ Note that when built locally, the Sealog Server images are named `oceandatatools
 
 The `docker-compose` command automatically reads its configuration from `docker-compose.yml`. This configuration can be extended, [see the documentation](https://docs.docker.com/compose/extends/#multiple-compose-files).
 
-    docker compose -f docker-compose.yml -f docker-compose.override.yml <command>
+    docker-compose -f docker-compose.yml -f docker-compose.override.yml <command>
 
 This is preferred to making changes to the `docker-compose.yml` file that would not be appropriate to be merged upstream.
+
+
+
+## Running multiple instances
+
+Services can be namespaces by providing the `-p, --project-name NAME` option to `docker-compose`. By default name spacing uses the basename of the current directory.
+
+    docker-compose -p sealog_jason <command>
