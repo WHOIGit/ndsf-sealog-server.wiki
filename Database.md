@@ -11,7 +11,7 @@ The default database name is `sealogDB`, defined in [`db_constants.js`](../blob/
 
 Prefix commands with:
 
-   docker-compose [additional options] exec mongo ...
+    docker-compose [additional options] exec mongo ...
 
 This can be understood as "execute the command `...` inside the container used by the `mongo` service defined inside my `docker-compose.yml` file."
 
