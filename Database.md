@@ -60,7 +60,7 @@ Remember that this command is executed inside Mongo's container, which does not 
 
 See the [Mongo manual](https://docs.mongodb.com/manual/core/backups/).
 
-    mongodump --db=sealogDB_alvin --archive > alvin.20200423.archive
+    mongodump --db=sealogDB --archive > alvin.20200423.archive
     mongorestore --archive < alvin.20200423.archive
 
 To rename the database while restoring, include the arguments `--nsFrom='sealogDB_alvin.*' --nsTo='sealogDB.*'`.
