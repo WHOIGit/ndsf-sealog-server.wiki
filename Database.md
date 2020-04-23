@@ -11,8 +11,39 @@ The default database name is `sealogDB`, defined in [`db_constants.js`](../blob/
 
 #### Where are the database files?
 
-The [`docker-compose.yml`](../blob/master/docker-compose.yml) defines a named volume called `database`. The design of Docker generally makes 
+The [`docker-compose.yml`](../blob/master/docker-compose.yml) defines a named volume called `database`. Docker Compose prefixes the volume name with the project name (the directory's basename if not specified) to create a Docker volume called, for instance, `sealog_alvin_database`.
 
+Docker manages volumes for you but if you need to know where the files for that volume are stored on the host filesystem, you can see that in the `Mountpoint` field in the output of
+
+    docker volume inspect sealog_alvin_database
+
+<details>
+  <summary>Command output</summary>
+
+```yaml
+[
+    {
+        "CreatedAt": "2020-04-23T20:29:37Z",
+        "Driver": "local",
+        "Labels": {
+            "com.docker.compose.project": "sealog_alvin",
+            "com.docker.compose.version": "1.25.5",
+            "com.docker.compose.volume": "database"
+        },
+        "Mountpoint": "/var/lib/docker/volumes/sealog_alvin_database/_data",
+        "Name": "sealog_alvin_database",
+        "Options": null,
+        "Scope": "local"
+    }
+]
+```
+
+</details>
+
+To change where the volume data is stored on Linux, set the `data-root` setting in the [Docker daemon configuration](https://docs.docker.com/engine/reference/commandline/dockerd/#daemon-configuration-file).
+
+
+### Running commands
 
 Prefix commands with:
 
