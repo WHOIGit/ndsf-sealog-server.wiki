@@ -9,6 +9,11 @@ The default database name is `sealogDB`, defined in [`db_constants.js`](../blob/
 
 ### Working with Docker
 
+#### Where are the database files?
+
+The [`docker-compose.yml`](../blob/master/docker-compose.yml) defines a named volume called `database`. The design of Docker generally makes 
+
+
 Prefix commands with:
 
     docker-compose [additional options] exec mongo ...
