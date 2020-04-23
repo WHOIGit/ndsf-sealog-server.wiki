@@ -23,7 +23,7 @@ If we don't have the `docker-compose.yml` file that describes other services (su
 Modify the file so that the `sealog-server` service uses the `whoi/ndsf-sealog-server:latest` image (or appropriate tag). You could also use an override file, see section below for command line arguments.
 
 <details>
-  <summary>Example `docker-compose.override.yaml`</summary>
+  <summary>Example docker-compose.override.yml</summary>
 ```yaml
 version: '3.6'
 
