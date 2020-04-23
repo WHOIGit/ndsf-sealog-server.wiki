@@ -30,7 +30,7 @@ version: '3.6'
 
 services:
   sealog-server:
-    image: whoi/ndsf-sealog-server  
+    image: whoi/ndsf-sealog-server:latest
 ```
 
 </details>
