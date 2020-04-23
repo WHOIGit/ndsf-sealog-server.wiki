@@ -16,9 +16,23 @@ You can pull a pre-built image from Docker Hub. See [Continuous Integration](Con
 
     docker pull whoi/ndsf-sealog-server:latest
 
-If we don't have the `docker-compose.yml` file that describes other services (such as the database server) that Sealog depends on, we can extract it and modify it as needed:
+If we don't have the `docker-compose.yml` file that describes other services (such as the database server) that Sealog depends on, we can extract it:
 
     docker run --rm whoi/ndsf-sealog-server cat docker-compose.yml > docker-compose.yml
+
+Modify the file so that the `sealog-server` service uses the `whoi/ndsf-sealog-server:latest` image (or appropriate tag). You could also use an override file, see section below for command line arguments.
+
+<details>
+  <summary>Example `docker-compose.override.yaml`</summary>
+```yaml
+version: '3.6'
+
+services:
+  sealog-server:
+    image: whoi/ndsf-sealog-server  
+```
+</details>
+
 
 Now we can start and stop the server:
 
