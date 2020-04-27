@@ -1,5 +1,7 @@
 The preferred way to deploy Sealog Server is through [Docker](https://www.docker.com), using [Docker Compose](https://docs.docker.com/compose/).
 
+Development with Docker is possible but it is not necessarily recommended.
+
 New images are automatically built and pushed to Docker Hub during [continuous integration](Continuous-Integration).
 
 
