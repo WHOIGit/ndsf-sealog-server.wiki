@@ -8,3 +8,11 @@ Cruises need a `cruise_vessel` specified, which is always the *R/V Atlantis*/.
         {"cruise_additional_meta.cruise_vessel": { $exists: false }},
         { $set: { "cruise_additional_meta.cruise_vessel" : "R/V Atlantis" } }
     )
+
+To reset the admin user password, compute the password:
+
+     python -c 'import bcrypt; print(bcrypt.hashpw(b"asdf", bcrypt.gensalt(10)))' 
+
+and insert it into the database with: 
+
+     db.users.update({ username: admin }, { $set: { password: "<output of above command>" } })
