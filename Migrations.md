@@ -4,7 +4,6 @@ Here are some notes from migrating from Sealog Alvin 0.9.0 to 1.0.12-rc.
 
 Cruises need a `cruise_vessel` specified, which is always the *R/V Atlantis*/.
 
-    db.cruises.find({"cruise_additional_meta.cruise_vessel": { $exists: false }})
     db.cruises.updateMany(
         {"cruise_additional_meta.cruise_vessel": { $exists: false }},
         { $set: { "cruise_additional_meta.cruise_vessel" : "R/V Atlantis" } }
