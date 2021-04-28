@@ -2,7 +2,7 @@ Sealog does not yet have database migrations, and this has caused some grief whe
 
 Here are some notes from migrating from Sealog Alvin 0.9.0 to 1.0.12-rc.
 
-Cruises need a `cruise_vessel` specified, which is always the *R/V Atlantis*/.
+Cruises need a `cruise_vessel` specified, which is always the R/V *Atlantis*.
 
     db.cruises.updateMany(
         { $or: [
