@@ -19,3 +19,12 @@ To reset the admin user password, compute the password:
 and insert it into the database with: 
 
     db.users.update({ username: "admin" }, { $set: { password: "<output of above command>" } })
+
+---
+
+On April 28, 2021 the cruise SKQ201918S had an error in which the `cruise_pi` key was in the cruise structure rather than under `cruise_additional_meta`.
+
+    db.cruises.update(
+        { "cruise_pi": { $exists: true } },
+        { $rename: { "cruise_pi" : "cruise_additional_meta.cruise_vessel" } }
+    )
