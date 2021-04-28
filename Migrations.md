@@ -26,5 +26,5 @@ On April 28, 2021 the cruise SKQ201918S had an error in which the `cruise_pi` ke
 
     db.cruises.update(
         { "cruise_pi": { $exists: true } },
-        { $rename: { "cruise_pi" : "cruise_additional_meta.cruise_vessel" } }
+        { $rename: { "cruise_pi" : "cruise_additional_meta.cruise_pi" } }
     )
