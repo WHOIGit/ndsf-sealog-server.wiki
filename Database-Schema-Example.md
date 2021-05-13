@@ -27,6 +27,7 @@
 	"custom_var_value" : "Off"
 }
 
+> db.event_aux_data.findOne()
 {
 	"_id" : ObjectId("deadbeef..."),
 	"event_id" : ObjectId("deadbeef..."),
