@@ -41,3 +41,19 @@ On upgrade to Sealog version 2.1.3 we saw database errors from `cruise_additiona
         { $set: { "cruise_additional_meta.cruise_name" : "Untitled Cruise" } }
     )
 
+---
+
+We had a request to show "Local X/Y/Z" instead of "Alvin X/Y/Z" especially with Jason.
+
+    for (var d of ["x","y","z"]) {
+        db.event_aux_data.updateMany(
+            { "data_array.data_name": "alvin_" + d },
+            { $set: { "data_array.$.data_name" : "local_" + d } }
+        )
+    }
+
+    db.event_aux_data.updateMany(
+        { "data_source": "vehicleRealtimeAlvinCoordData" },
+        { $set: { "data_source" : "vehicleRealtimeLocalCoordData" } }
+    )
+
