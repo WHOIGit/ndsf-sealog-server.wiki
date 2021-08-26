@@ -28,3 +28,16 @@ On April 28, 2021 the cruise SKQ201918S had an error in which the `cruise_pi` ke
         { "cruise_pi": { $exists: true } },
         { $rename: { "cruise_pi" : "cruise_additional_meta.cruise_pi" } }
     )
+
+---
+
+On upgrade to Sealog version 2.1.3 we saw database errors from `cruise_additional_meta.cruise_name` being empty, perhaps due to this change 91a63c3062746da5f4f100027583e2e706232fc9 probably because `cruiseSuccessResponse` includes a `cruiseAdditionalMetaCreate` mapping. 
+
+    db.cruises.updateMany(
+        { $or: [
+          { "cruise_additional_meta.cruise_name": { $exists: false } },
+          { "cruise_additional_meta.cruise_name": "" },
+        ] },
+        { $set: { "cruise_additional_meta.cruise_name" : "Untitled Cruise" } }
+    )
+
