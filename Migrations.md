@@ -57,3 +57,45 @@ We had a request to show "Local X/Y/Z" instead of "Alvin X/Y/Z" especially with 
         { $set: { "data_source" : "vehicleRealtimeLocalCoordData" } }
     )
 
+---
+
+We needed to clean up duplicate *identical* `vehicleRealtimeAlvinCoordData` entries. The following complex query aggregates `aux_data` entries that have a common `event_id` and removes all but one, provided they are equal.
+
+    db.event_aux_data.aggregate(
+        [
+            { 
+                $match: {
+                    "data_source": "vehicleRealtimeAlvinCoordData",
+                }
+            },
+            {
+                $group: {
+                    _id: "$event_id",
+                    ids: { $push: "$_id" },
+                    contents: { $push: "$data_array" },
+                    count: { $sum: 1 },
+                }
+            },
+            {
+                $match: { 
+                    count: { $gte: 2 } 
+                }
+            },
+        ],
+        { allowDiskUse: true }
+    ).forEach((dupes) => {
+        // Check that they are all equal before we even consider deleting anything
+        let allSame = dupes.contents.every((v) => JSON.stringify(v) === JSON.stringify(dupes.contents[0]));
+        if (!allSame) {
+            print("Event " + dupes._id + " has duplicates that don't match!");
+            return;
+        }
+
+        // Drop the duplicates
+        print(`Dropping ${dupes.count-1} duplicates from ${dupes._id}`);
+        db.event_aux_data.remove({
+            _id : {
+                $in: dupes.ids.slice(1),
+            }
+        });
+    });
