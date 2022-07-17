@@ -99,3 +99,85 @@ We needed to clean up duplicate *identical* `vehicleRealtimeAlvinCoordData` entr
             }
         });
     });
+
+---
+
+```javascript
+// Merge local_x/y fields back into the vehicleRealtimeNavData auxdata record,
+// deleting the old vehicleRealtimeLocalCoordData record.
+//
+// Also should do the same with vehicleReNavAlvinCoordData -> vehicleReNavData.
+db.event_aux_data.aggregate(
+    [
+        { 
+            $match: {
+                "data_source": {
+                    $in: [
+                        "alvinRealtimeNavData",
+                        "vehicleRealtimeNavData",
+                        "vehicleRealtimeAlvinCoordData",
+                        "vehicleRealtimeLocalCoordData",
+                    ]
+                }
+            }
+        },
+        {
+            $group: {
+                _id: "$event_id",
+                auxdatas: { $push: "$$ROOT" }
+            }
+        }
+    ],
+    { allowDiskUse: true }
+).forEach((group) => {
+    const nav = group.auxdatas.find((x) =>
+        [
+            "alvinRealtimeNavData",
+            "vehicleRealtimeNavData"
+        ]
+        .includes(x.data_source)
+    );
+
+    const local = group.auxdatas.find((x) =>
+        [
+            "vehicleRealtimeAlvinCoordData",
+            "vehicleRealtimeLocalCoordData",
+        ]
+        .includes(x.data_source)
+    );
+
+    // skip if not both found
+    if (!nav || !local)
+        return;
+
+    const local_x = (local.data_array.find((x) => ["alvin_x", "local_x"].includes(x.data_name)) || {}).data_value;
+    
+    const local_y = (local.data_array.find((x) => ["alvin_y", "local_y"].includes(x.data_name)) || {}).data_value;
+
+    if (local_x === undefined || local_y === undefined)
+        return;
+
+    if (nav.data_array.findIndex((x) => ["local_x", "local_y", "alvin_x", "alvin_y"].includes(x.data_name)) !== -1) {
+        print("Realtime nav data already has local_x / local_y, skipping");
+        return;
+    }
+
+    const insertat = nav.data_array.findIndex((x) => x.data_name === "depth");
+    if (insertat === -1)
+        return;
+    
+    nav.data_array.splice(insertat, 0, {
+        data_name:  "local_y",
+        data_value: local_y,
+        data_uom:   "meters",
+    });
+    nav.data_array.splice(insertat, 0, {
+        data_name:  "local_x",
+        data_value: local_x,
+        data_uom:   "meters",
+    });
+
+    db.event_aux_data.replaceOne({ _id: nav._id }, nav);
+    db.event_aux_data.deleteOne({ _id: local._id });
+});
+```
